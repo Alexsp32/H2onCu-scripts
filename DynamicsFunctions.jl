@@ -320,7 +320,14 @@ function EFT_ODF_ACE(nqcd_structure, parameters)
     julip_atoms = JuLIP.read_extxyz(parameters["starting_structure"]) |> first
     # create an ACEds model object
     # `eft_model_ace` must be defined at runtime because Julia will throw a hissy fit about world ages otherwise.
-    eft_model=FrictionProviders.ACEdsODF(eft_model_ace, ACEfriction.Gamma, julip_atoms; friction_unit=eft_unit, friction_atoms = parameters["friction_atoms"])
+    eft_model=FrictionProviders.ACEdsODF(
+        eft_model_ace,
+        ACEfriction.Gamma,
+        julip_atoms;
+        friction_unit=eft_unit,
+        friction_atoms = parameters["friction_atoms"],
+        friction_scaling::Float64 = haskey(parameters, "ODF_friction_scaling") ? parameters["ODF_friction_scaling"] : 1.0,
+    )
     return eft_model
 end
 
