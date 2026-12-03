@@ -7,8 +7,12 @@ AtomsBase = "a963bdd2-2df7-4f54-a1ee-49d51e6be12a"
 AtomsCalculators = "a3e0e189-c65a-42c1-833c-339540406eb1"
 BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
 ClusterScripts = "0afbe08e-4e50-452c-a3af-5975c91048e8"
 Combinatorics = "861a8166-3701-5b0c-9a16-15d98fcdc6aa"
+CoordinateTransformations = "150eb455-5306-5404-9cee-2592286d6298"
+Dagger = "d58978e5-989f-55fb-8d15-ea34adc7bf54"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 DataInterpolations = "82cc6244-b520-54b8-b5a6-8a565e85f1d0"
 DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
@@ -17,17 +21,23 @@ DiffEqBase = "2b5f629d-d688-5b77-993f-72d75c75574e"
 Distributed = "8ba89e20-285c-5b6f-9357-94700520ee1b"
 ExtXYZ = "352459e4-ddd7-4360-8937-99dcb397b478"
 FrictionProviders = "0e168e98-d76b-4d03-b07e-2b13986b2fd0"
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
 HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
 JLD2 = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
 JuLIP = "945c410c-986d-556a-acb1-167a618e0462"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MACEModels = "29bafc4c-4f38-420f-a153-8a5a5e0bd5f6"
 MLFlowClient = "64a0f543-368b-4a9a-827a-e71edb2a0b83"
+Measurements = "eff96d63-e80a-5855-80a2-b1b0885c5ab7"
 NQCBase = "78c76ebc-5665-4934-b512-82d81b5cbfb7"
+NQCCalculators = "ddd1f41d-9621-41e2-91a4-6b87cc8989f3"
 NQCDInterfASE = "4606675f-2246-4a0b-99d5-75b910de637b"
 NQCDistributions = "657014a1-bd25-4aa2-92cb-cbcede0310ad"
 NQCDynamics = "36248dfb-79eb-4f4d-ab9c-e29ea5f33e14"
 NQCModels = "c814dc9f-a51f-4eaf-877f-82eda4edad48"
+NQCPlots = "8b808dac-470e-4291-a362-2db406738608"
+Pluto = "c3e4b0f8-55cb-11ea-2926-15256bba5781"
+ProgressBars = "49802e3a-d2f1-5c88-81d8-b72133a6f568"
 PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
@@ -38,15 +48,22 @@ WignerD = "87c4ff3e-34df-11e9-37a7-516cea4e0402"
 YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
 
 [sources]
-ACEfriction = {rev = "new-json", url = "https://github.com/maurergroup/ACEfriction.jl.git"}
-ACEfrictionCore = {rev="json-compat", url = "https://github.com/maurergroup/acefrictioncore.jl.git"}
-ACEpotentials = {rev = "compat-prettytables", url = "https://github.com/acesuit/acepotentials.jl.git"}
-ClusterScripts = {rev = "csv-out", url = "https://github.com/NQCD/ClusterScripts.jl.git"}
-FrictionProviders = {rev = "fix-stackoverflow", url = "https://github.com/NQCD/FrictionProviders.jl.git"}
-MACEModels = {rev = "main", url = "https://github.com/nqcd/MACEModels.jl.git"}
-NQCBase = {rev = "v1.2.0", url = "https://github.com/nqcd/NQCBase.jl.git"}
-NQCDynamics = {rev = "main", url = "https://github.com/nqcd/NQCDynamics.jl.git"}
-WignerD = {rev = "structarrays-compat", url = "https://github.com/alexsp32/Wignerd.jl.git"}
-MLFlowClient = {rev = "main", url = "https://github.com/JuliaAI/MLFlowClient.jl.git"}
-NQCModels = {rev = "v1.0.5", url="https://github.com/NQCD/NQCModels.jl.git"}
-JuLIP = {rev = "compat-interpolations", url = "https://github.com/maurergroup/JuLIP.jl.git"}
+# ACEfriction = {rev = "new-json", url = "https://github.com/maurergroup/ACEfriction.jl.git"}
+ACEfriction = {rev = "149c5db6e54c2dec738b608cacffbdfeef6504ea", url = "https://github.com/maurergroup/ACEfriction.jl.git"}
+# ACEfrictionCore = {rev = "json-compat", url = "https://github.com/maurergroup/acefrictioncore.jl.git"}
+ACEfrictionCore = {rev = "112ee3b7a1957ee7b0b19da5688335eabeee8b96", url = "https://github.com/maurergroup/acefrictioncore.jl.git"}
+# ACEpotentials = {rev = "compat-prettytables", url = "https://github.com/acesuit/acepotentials.jl.git"}
+ACEpotentials = {rev = "7198064bcc3fa8052cce1963e5bf341af9ed3d50", url = "https://github.com/acesuit/acepotentials.jl.git"}
+ClusterScripts = {rev = "sqlite-db", url = "https://github.com/NQCD/ClusterScripts.jl.git"}
+# FrictionProviders = {rev = "fix-stackoverflow", url = "https://github.com/NQCD/FrictionProviders.jl.git"}
+FrictionProviders = {rev = "c7d3e995fb4646aac078ca3802751bbbebefa558", url = "https://github.com/NQCD/FrictionProviders.jl.git"}
+JuLIP = {rev = "29ab93e5709c367453978b08fea9b965398e264b", url = "https://github.com/maurergroup/JuLIP.jl.git"} # compat-interpolations branch
+NQCDynamics = {rev = "cc6eb2f36bb5d2f7f1ad03a5967283b95377b9c0", url = "https://github.com/nqcd/NQCDynamics.jl.git"} # This was #main as of #505 pre-monorepo
+MACEModels = {rev = "43a82199ca94c9be5e5c054ed4cb1cc22d5ff7c7", url = "https://github.com/nqcd/MACEModels.jl.git"}
+NQCBase = {rev = "3a9dc34b25ec215708429de728b2146fbd7099bf", url = "https://github.com/nqcd/NQCDynamics.jl.git"} # Newer versions in NQCDynamics monorepo under subdir NQCBase.jl/
+NQCModels = {rev = "9f38df66b88035b4300d238cf58752c45561a8c0", url = "https://github.com/nqcd/NQCDynamics.jl.git"} # Newer versions in NQCDynamics monorepo under subdir NQCModels.jl/
+NQCCalculators = {rev = "11119d6d944b0c7a3cbb46bfa8c27d0c56339063", url = "https://github.com/nqcd/NQCDynamics.jl.git"} # Newer versions in NQCDynamics monorepo under subdir NQCCalculators.jl/
+NQCDistributions = {rev = "0f92886343ec2884b4bd7138e07a9f423d12cae3", url = "https://github.com/nqcd/NQCDynamics.jl.git"} # Newer versions in NQCDynamics monorepo under subdir NQCDistributions.jl/
+NQCPlots = {rev = "main", url = "git@github.com:nqcd/NQCPlots.jl.git"}
+# WignerD = {rev = "structarrays-compat", url = "https://github.com/alexsp32/Wignerd.jl.git"}
+WignerD = {rev = "8e8e503468b833336685bc961e557886bf00e0e6", url = "https://github.com/alexsp32/Wignerd.jl.git"}
