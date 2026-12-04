@@ -258,15 +258,16 @@ function load_mace_model!(nqcd_structure, parameters)
     if isa(model_paths, String) # Ensure model path is always a vector
         model_paths = [model_paths]
     end
-    model = MACEModels.MACEModel(
-        nqcd_structure.atoms,
-        nqcd_structure.cell,
-        model_paths;
+    ase_io = pyimport("ase.io")
+    ase_structure = ase_io.read(parameters["starting_structure"])
+    mace_calc = pyimport("mace.calculators")
+    mc = mace_calc.MACECalculator(
+        model_path = model_paths,
+        default_dtype = "float32",
         device = get!(parameters, "mace_devicetype", "cpu"),
-        default_dtype = Float32,
-        mobile_atoms = get!(parameters, "mace_mobileatoms", 1:length(nqcd_structure.atoms) |> collect),
-        batch_size = get!(parameters, "mace_batchsize", 1),
     )
+    ase_structure.calc = mc
+    model = ClassicalASEModel(ase_structure)
     return model
 end
 
