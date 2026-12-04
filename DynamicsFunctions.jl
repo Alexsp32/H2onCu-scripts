@@ -326,7 +326,7 @@ function EFT_ODF_ACE(nqcd_structure, parameters)
         julip_atoms;
         friction_unit=eft_unit,
         friction_atoms = parameters["friction_atoms"],
-        friction_scaling::Float64 = haskey(parameters, "ODF_friction_scaling") ? parameters["ODF_friction_scaling"] : 1.0,
+        friction_scaling = haskey(parameters, "ODF_friction_scaling") ? parameters["ODF_friction_scaling"] : 1.0,
     )
     return eft_model
 end
